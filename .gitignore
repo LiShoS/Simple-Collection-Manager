@@ -1,0 +1,43 @@
+# Build products and IDE state
+**/bin/
+**/obj/
+Release/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+
+# Local application data and backups
+/Data/
+/SCM/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.zip
+*.log
+SelfTestResult.txt
+
+# Validation output
+**/__pycache__/
+**/screenshots/
+.pytest_cache/
+.venv/
+node_modules/
+
+# Local runtime data, exports and credentials
+**/WebView/
+**/RemovedProfiles/
+**/RecoveryCopies/
+**/Logs/
+*.sqlite
+*.sqlite3
+*.db.previous
+*.log.previous
+*.csv
+*.xlsx
+*.pfx
+*.pem
+.env
+.env.*

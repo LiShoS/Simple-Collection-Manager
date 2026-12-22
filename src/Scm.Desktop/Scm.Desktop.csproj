@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SimpleCollectionManager</AssemblyName>
+    <RootNamespace>Scm.Desktop</RootNamespace>
+    <Product>Simple Collection Manager</Product>
+    <Title>Simple Collection Manager</Title>
+    <Description>Offline personal collection manager</Description>
+    <Version>1.1.0</Version>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <ApplicationIcon>Web/library.ico</ApplicationIcon>
+    <WarningsAsErrors>$(WarningsAsErrors);CS0108;CS0114</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Scm.Core/Scm.Core.csproj"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Web/library.ico"/>
+    <Resource Include="Web/logo.png"/>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40"/>
+    <EmbeddedResource Include="Web/*" Exclude="Web/library.ico;Web/logo.png" LogicalName="SCM.Web.%(Filename)%(Extension)"/>
+  </ItemGroup>
+</Project>

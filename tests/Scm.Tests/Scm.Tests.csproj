@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Scm.Core/Scm.Core.csproj"/>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../src/Scm.Desktop/Web/library.ico" LogicalName="fixture.ico"/>
+    <EmbeddedResource Include="../../src/Scm.Desktop/Web/logo.png" LogicalName="fixture.png"/>
+    <EmbeddedResource Include="../../assets/branding/Icon.webp" LogicalName="fixture.webp"/>
+  </ItemGroup>
+</Project>

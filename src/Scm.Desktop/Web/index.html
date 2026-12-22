@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Collection Manager</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style id="appearanceStyle"></style>
+    <link id="customStyle" rel="stylesheet" href="custom.css" />
+    <script src="catalogue-index.js" defer></script>
+    <script src="catalogue-view.js" defer></script>
+    <script src="dialogs.js" defer></script>
+    <script src="titles.js" defer></script>
+    <script src="item-editor.js" defer></script>
+    <script src="settings.js" defer></script>
+    <script src="library-tools.js" defer></script>
+    <script src="reader.js" defer></script>
+    <script src="catalogue.js" defer></script>
+    <script src="desktop-bridge.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell" id="shell">
+      <aside class="sidebar" aria-label="Library navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="brand-glyph" viewBox="38 34 442 442" aria-hidden="true" focusable="false">
+              <path
+                fill-rule="evenodd"
+                transform="translate(86 233.5) rotate(0)"
+                d="M-32 -193.5H32Q46 -193.5 46 -179.5V179.5Q46 193.5 32 193.5H-32Q-46 193.5 -46 179.5V-179.5Q-46 -193.5 -32 -193.5Z M-34 -141.5h68v18h-68Z M-18.5 162a18.5 18.5 0 1 0 37 0a18.5 18.5 0 1 0 -37 0Z"
+              />
+              <path
+                fill-rule="evenodd"
+                transform="translate(196 233.5) rotate(0)"
+                d="M-32 -193.5H32Q46 -193.5 46 -179.5V179.5Q46 193.5 32 193.5H-32Q-46 193.5 -46 179.5V-179.5Q-46 -193.5 -32 -193.5Z M-34 -141.5h68v18h-68Z M-18.5 162a18.5 18.5 0 1 0 37 0a18.5 18.5 0 1 0 -37 0Z"
+              />
+              <path
+                fill-rule="evenodd"
+                transform="translate(366 233.5) rotate(158)"
+                d="M-32 -193.5H32Q46 -193.5 46 -179.5V179.5Q46 193.5 32 193.5H-32Q-46 193.5 -46 179.5V-179.5Q-46 -193.5 -32 -193.5Z M-34 -141.5h68v18h-68Z M-18.5 162a18.5 18.5 0 1 0 37 0a18.5 18.5 0 1 0 -37 0Z"
+              />
+              <path d="M40 450h439v20H40Z" />
+            </svg>
+          </div>
+          <div class="brand-name">
+            <strong>Simple</strong><strong>Collection</strong><strong>Manager</strong>
+          </div>
+        </div>
+        <nav id="navigation" class="nav-scroll" aria-label="Filter categories"></nav>
+        <div class="sidebar-footer">
+          <label for="profileSelect">Library</label>
+          <div class="profile-row">
+            <select id="profileSelect" aria-label="Active library"></select
+            ><button
+              id="newProfile"
+              class="icon-btn square-btn"
+              title="Create library"
+              aria-label="Create library"
+            >
+              <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" />
+              </svg>
+            </button>
+          </div>
+          <button id="settings" class="settings-link">
+            <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 2v2m0 8v2M2 8h2m8 0h2M4 4l1 1m6 6 1 1m0-8-1 1m-6 6-1 1M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6"
+              /></svg
+            >Settings
+          </button>
+        </div>
+      </aside>
+      <div
+        id="leftResize"
+        class="splitter"
+        role="separator"
+        aria-label="Resize sidebar"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
+      <main class="main" id="main">
+        <header class="library-header">
+          <div class="heading-row">
+            <div>
+              <div class="eyebrow" id="breadcrumb">LIBRARY</div>
+              <h1 id="sectionTitle"></h1>
+              <p id="count" class="muted">Loading collection…</p>
+            </div>
+            <div class="header-actions">
+              <button id="searchLibraries" title="Search across libraries">Search libraries</button>
+              <button id="batchAdd" title="Choose files or folders to create records">Add files…</button>
+              <button id="addWork" class="primary" >New</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="searchbox">
+              <span class="search-icon" aria-hidden="true"></span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search titles, fields, tags…"
+                aria-label="Search library"
+              /><kbd>Ctrl K</kbd>
+            </div>
+            <button id="filterToggle" class="secondary" aria-expanded="false">Filters</button>
+            <div class="view-switch" role="group" aria-label="Library view">
+              <button id="galleryMode" title="Gallery view" aria-label="Gallery view">
+                <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="2" y="2" width="5" height="5" rx=".6" />
+                  <rect x="9" y="2" width="5" height="5" rx=".6" />
+                  <rect x="2" y="9" width="5" height="5" rx=".6" />
+                  <rect x="9" y="9" width="5" height="5" rx=".6" />
+                </svg></button
+              ><button id="tableMode" title="Table view" aria-label="Table view">
+                <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2 3h12M2 8h12M2 13h12M5 2v12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="toolbar sortbar">
+            <label class="inline-label"
+              >Sort
+              <select id="sort" aria-label="Sort"></select></label
+            ><label class="inline-label"
+              >Group
+              <select id="group" aria-label="Group"></select
+            ></label>
+            <div class="spacer"></div>
+            <button id="bulkEdit" class="text-btn">Bulk edit</button
+            ><button id="clearFilters" class="text-btn">Reset</button>
+          </div>
+          <div id="advanced" class="advanced" hidden></div>
+          <div id="activeFilters" class="filter-chips" hidden></div>
+        </header>
+        <div id="results" class="results" tabindex="-1" aria-label="Results"></div>
+        <footer id="pager" class="pager" hidden>
+          <button id="previous" aria-label="Previous page">← Previous</button
+          ><span id="pageLabel" class="muted"></span><button id="next" aria-label="Next page">Next →</button>
+        </footer>
+      </main>
+      <div
+        id="rightResize"
+        class="splitter"
+        role="separator"
+        aria-label="Resize details"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
+      <aside class="details" id="details">
+        <header class="details-header">
+          <span class="eyebrow" id="detailHeading"></span
+          ><button
+            id="detailToggle"
+            class="icon-btn square-btn"
+            aria-label="Close details"
+          >
+            <svg class="button-icon close-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        </header>
+        <div id="detailBody" class="detail-body"></div>
+        <div id="detailActions" class="detail-actions"></div>
+      </aside>
+    </div>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <dialog id="modal">
+      <div class="dialog-header">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalSubtitle" class="muted"></p>
+        </div>
+        <button class="icon-btn square-btn" id="modalClose" aria-label="Close dialog" title="Close dialog">
+          <svg class="button-icon close-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalNotice" class="modal-notice" role="alert" hidden></div>
+      <div id="modalBody" class="dialog-body"></div>
+      <footer id="modalFooter" class="dialog-footer"></footer>
+    </dialog>
+    <dialog id="confirm">
+      <div class="dialog-header"><h2 id="confirmTitle">Confirm</h2></div>
+      <div id="confirmText" class="dialog-body"></div>
+      <footer class="dialog-footer">
+        <button id="confirmNo">Cancel</button><button id="confirmYes" class="primary">Confirm</button>
+      </footer>
+    </dialog>
+  </body>
+</html>
